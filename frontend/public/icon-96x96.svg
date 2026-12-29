@@ -1,0 +1,25 @@
+<svg width="96" height="96" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background -->
+  <rect width="512" height="512" rx="96" fill="#1e40af"/>
+
+  <!-- W left stroke 1 -->
+  <polygon points="72,100 112,100 160,320 148,320" fill="white"/>
+  <!-- W middle -->
+  <polygon points="112,100 200,100 160,320 148,320 108,320" fill="white"/>
+  <polygon points="156,100 200,100 248,320 236,320" fill="white"/>
+  <!-- W right stroke -->
+  <polygon points="200,100 240,100 288,320 248,320" fill="white"/>
+
+  <!-- Thin horizontal divider band -->
+  <rect x="60" y="230" width="392" height="52" fill="#1e40af"/>
+  <text x="256" y="267" font-family="Georgia, serif" font-size="38" font-weight="400"
+        fill="white" text-anchor="middle" letter-spacing="10">WORK REPORT</text>
+
+  <!-- R stem -->
+  <rect x="296" y="100" width="38" height="220" rx="4" fill="white"/>
+  <!-- R bowl -->
+  <path d="M334,100 Q440,100 440,175 Q440,245 334,250 Z" fill="white"/>
+  <path d="M334,115 Q420,120 420,175 Q420,230 334,235 Z" fill="#1e40af"/>
+  <!-- R leg -->
+  <polygon points="350,240 390,240 445,320 405,320" fill="white"/>
+</svg>
