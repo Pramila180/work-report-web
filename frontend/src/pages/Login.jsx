@@ -59,13 +59,19 @@ function InstallBanner() {
   useEffect(() => {
     if (dismissed) return;
     const capture = (e) => { e.preventDefault(); setPrompt(e); setVisible(true); };
+    // Listen for the custom event fired from index.html
+    const onReady = (e) => { setPrompt(e.detail); setVisible(true); };
     window.addEventListener('beforeinstallprompt', capture);
-    // Pick up if captured early in index.js
+    window.addEventListener('pwaready', onReady);
+    // Pick up if already captured before component mounted
     if (window.__pwaInstallPrompt && !dismissed) {
       setPrompt(window.__pwaInstallPrompt);
       setVisible(true);
     }
-    return () => window.removeEventListener('beforeinstallprompt', capture);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', capture);
+      window.removeEventListener('pwaready', onReady);
+    };
   }, [dismissed]);
 
   const install = async () => {

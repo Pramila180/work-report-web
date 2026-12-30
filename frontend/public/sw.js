@@ -1,67 +1,56 @@
-const CACHE_NAME = 'work-report-v1';
+/* Work Report Portal — Service Worker v2 */
+const CACHE = 'wr-v2';
 
-// Assets to cache on install (app shell)
 const PRECACHE = [
   '/',
   '/index.html',
   '/manifest.json',
   '/logo.svg',
-  '/icon-192x192.svg',
-  '/icon-512x512.svg',
+  '/icon-192x192.png',
+  '/icon-512x512.png',
 ];
 
-// ── Install: pre-cache app shell ─────────────────────────────────────────────
-self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(PRECACHE))
+/* Install */
+self.addEventListener('install', e => {
+  e.waitUntil(
+    caches.open(CACHE)
+      .then(c => c.addAll(PRECACHE))
       .then(() => self.skipWaiting())
   );
 });
 
-// ── Activate: clean up old caches ────────────────────────────────────────────
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))
-      )
-    ).then(() => self.clients.claim())
+/* Activate — delete old caches */
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
-// ── Fetch: network-first for /api, cache-first for static assets ─────────────
-self.addEventListener('fetch', event => {
-  const url = new URL(event.request.url);
+/* Fetch — network-first for API, cache-first for assets */
+self.addEventListener('fetch', e => {
+  const url = new URL(e.request.url);
 
-  // Always go network-only for API calls
+  /* Always fetch API live */
   if (url.pathname.startsWith('/api')) {
-    event.respondWith(fetch(event.request));
+    e.respondWith(fetch(e.request).catch(() => new Response('{"error":"offline"}', {
+      headers: { 'Content-Type': 'application/json' },
+    })));
     return;
   }
 
-  // Cache-first for static assets
-  event.respondWith(
-    caches.match(event.request).then(cached => {
+  /* Cache-first for everything else */
+  e.respondWith(
+    caches.match(e.request).then(cached => {
       if (cached) return cached;
-
-      return fetch(event.request).then(response => {
-        // Only cache successful GET requests
-        if (
-          !response || response.status !== 200 ||
-          response.type === 'opaque' ||
-          event.request.method !== 'GET'
-        ) {
-          return response;
+      return fetch(e.request).then(res => {
+        if (res && res.status === 200 && e.request.method === 'GET') {
+          caches.open(CACHE).then(c => c.put(e.request, res.clone()));
         }
-        const toCache = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(event.request, toCache));
-        return response;
+        return res;
       }).catch(() => {
-        // Offline fallback — serve index.html for navigation requests
-        if (event.request.mode === 'navigate') {
-          return caches.match('/index.html');
-        }
+        if (e.request.mode === 'navigate') return caches.match('/index.html');
       });
     })
   );

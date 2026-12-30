@@ -29,12 +29,17 @@ function InstallBanner() {
   useEffect(() => {
     if (dismissed) return;
     const capture = (e) => { e.preventDefault(); setPrompt(e); setVisible(true); };
+    const onReady = (e) => { setPrompt(e.detail); setVisible(true); };
     window.addEventListener('beforeinstallprompt', capture);
+    window.addEventListener('pwaready', onReady);
     if (window.__pwaInstallPrompt && !dismissed) {
       setPrompt(window.__pwaInstallPrompt);
       setVisible(true);
     }
-    return () => window.removeEventListener('beforeinstallprompt', capture);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', capture);
+      window.removeEventListener('pwaready', onReady);
+    };
   }, [dismissed]);
 
   const install = async () => {
