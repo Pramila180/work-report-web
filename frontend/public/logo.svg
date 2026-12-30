@@ -1,25 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Background -->
-  <rect width="512" height="512" rx="96" fill="#1e40af"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 480" width="630" height="480">
+  <!-- Background: warm light gray matching the logo -->
+  <rect width="630" height="480" fill="#e8e6e1"/>
 
-  <!-- W left stroke 1 -->
-  <polygon points="72,100 112,100 160,320 148,320" fill="white"/>
-  <!-- W middle -->
-  <polygon points="112,100 200,100 160,320 148,320 108,320" fill="white"/>
-  <polygon points="156,100 200,100 248,320 236,320" fill="white"/>
-  <!-- W right stroke -->
-  <polygon points="200,100 240,100 288,320 248,320" fill="white"/>
+  <!-- ═══ Large W (left side, serif style) ═══════════════════════════════ -->
+  <!-- Left outer leg of W -->
+  <polygon points="30,55  90,55  170,370  130,370" fill="#2a2a2a"/>
+  <!-- Left inner valley -->
+  <polygon points="90,55  200,55  185,160  130,160" fill="#2a2a2a"/>
+  <!-- Center peak (white notch creates serif W shape) -->
+  <polygon points="185,160 200,55 230,55 215,160" fill="#e8e6e1"/>
+  <!-- Right inner valley -->
+  <polygon points="215,160 230,55 320,55 280,370 240,370" fill="#2a2a2a"/>
+  <!-- Right outer leg of W -->
+  <polygon points="280,370 320,370 400,55 360,55" fill="#2a2a2a"/>
 
-  <!-- Thin horizontal divider band -->
-  <rect x="60" y="230" width="392" height="52" fill="#1e40af"/>
-  <text x="256" y="267" font-family="Georgia, serif" font-size="38" font-weight="400"
-        fill="white" text-anchor="middle" letter-spacing="10">WORK REPORT</text>
+  <!-- Serif feet on W - left bottom -->
+  <rect x="20"  y="362" width="58"  height="14" rx="2" fill="#2a2a2a"/>
+  <!-- Serif feet on W - center bottom -->
+  <rect x="220" y="362" width="50"  height="14" rx="2" fill="#2a2a2a"/>
+  <!-- Serif feet on W - right bottom -->
+  <rect x="348" y="362" width="58"  height="14" rx="2" fill="#2a2a2a"/>
 
+  <!-- ═══ Large R (right side, serif style) ══════════════════════════════ -->
   <!-- R stem -->
-  <rect x="296" y="100" width="38" height="220" rx="4" fill="white"/>
-  <!-- R bowl -->
-  <path d="M334,100 Q440,100 440,175 Q440,245 334,250 Z" fill="white"/>
-  <path d="M334,115 Q420,120 420,175 Q420,230 334,235 Z" fill="#1e40af"/>
-  <!-- R leg -->
-  <polygon points="350,240 390,240 445,320 405,320" fill="white"/>
+  <rect x="410" y="55" width="52" height="320" rx="3" fill="#2a2a2a"/>
+  <!-- R bowl outer -->
+  <path d="M462,55 Q600,55 600,165 Q600,272 462,278 L462,55 Z" fill="#2a2a2a"/>
+  <!-- R bowl inner cutout -->
+  <path d="M462,78 Q568,82 568,165 Q568,245 462,254 L462,78 Z" fill="#e8e6e1"/>
+  <!-- R leg (diagonal) -->
+  <polygon points="462,248 510,248 598,375 548,375" fill="#2a2a2a"/>
+
+  <!-- Serif on R stem - top -->
+  <rect x="396" y="55" width="78" height="14" rx="2" fill="#2a2a2a"/>
+  <!-- Serif on R stem - bottom -->
+  <rect x="396" y="361" width="78" height="14" rx="2" fill="#2a2a2a"/>
+
+  <!-- ═══ Center text band ══════════════════════════════════════════════ -->
+  <!-- Subtle band behind text (semi-transparent) -->
+  <rect x="0" y="208" width="630" height="64" fill="#e8e6e1" opacity="0.85"/>
+
+  <!-- WORK REPORT text -->
+  <text
+    x="315" y="253"
+    font-family="'Georgia', 'Times New Roman', serif"
+    font-size="28"
+    font-weight="400"
+    fill="#2a2a2a"
+    text-anchor="middle"
+    letter-spacing="14"
+    xml:space="preserve"
+  >WORK  REPORT</text>
 </svg>

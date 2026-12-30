@@ -19,22 +19,35 @@ const userNav = [
   { to: '/user/my-reports', label: 'My Reports', icon: CalendarDaysIcon },
 ];
 
-/* ── WR Logo SVG inline ─────────────────────────────────────────────────── */
-function WRLogo({ size = 32 }) {
+/* ── WR Logo — matches the exact brand image ────────────────────────── */
+function WRLogo({ size = 32, forLogin = false }) {
+  const bg   = forLogin ? 'none'    : '#e8e6e1';
+  const dark = forLogin ? 'white'   : '#2a2a2a';
+  const cut  = forLogin ? 'rgba(255,255,255,0.15)' : '#e8e6e1';
   return (
     <svg width={size} height={size} viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-      <rect width="512" height="512" rx="96" fill="#1e40af"/>
-      <polygon points="72,100 112,100 160,320 148,320" fill="white"/>
-      <polygon points="112,100 200,100 160,320 148,320 108,320" fill="white"/>
-      <polygon points="156,100 200,100 248,320 236,320" fill="white"/>
-      <polygon points="200,100 240,100 288,320 248,320" fill="white"/>
-      <rect x="60" y="230" width="392" height="52" fill="#1e40af"/>
-      <text x="256" y="267" fontFamily="Georgia, serif" fontSize="38" fontWeight="400"
-            fill="white" textAnchor="middle" letterSpacing="10">WORK REPORT</text>
-      <rect x="296" y="100" width="38" height="220" rx="4" fill="white"/>
-      <path d="M334,100 Q440,100 440,175 Q440,245 334,250 Z" fill="white"/>
-      <path d="M334,115 Q420,120 420,175 Q420,230 334,235 Z" fill="#1e40af"/>
-      <polygon points="350,240 390,240 445,320 405,320" fill="white"/>
+      <rect width="512" height="512" rx={forLogin ? 0 : 10} fill={bg}/>
+      {/* W */}
+      <polygon points="18,70  62,70  118,310  96,310"  fill={dark}/>
+      <polygon points="62,70  150,70  138,145  96,145"  fill={dark}/>
+      <polygon points="138,145 150,70 182,70 170,145"   fill={cut}/>
+      <polygon points="170,145 182,70 248,70 220,310 192,310" fill={dark}/>
+      <polygon points="220,310 248,70 282,70 260,310"   fill={dark}/>
+      <rect x="10"  y="303" width="50" height="12" rx="2" fill={dark}/>
+      <rect x="178" y="303" width="44" height="12" rx="2" fill={dark}/>
+      <rect x="246" y="303" width="50" height="12" rx="2" fill={dark}/>
+      {/* R */}
+      <rect x="296" y="70" width="44" height="258" rx="3" fill={dark}/>
+      <path d="M340,70 Q468,70 468,160 Q468,246 340,252 L340,70 Z" fill={dark}/>
+      <path d="M340,92  Q440,96  440,160 Q440,228 340,232 L340,92 Z" fill={cut}/>
+      <polygon points="340,240 384,240 460,328 414,328" fill={dark}/>
+      <rect x="284" y="70"  width="66" height="12" rx="2" fill={dark}/>
+      <rect x="284" y="316" width="66" height="12" rx="2" fill={dark}/>
+      {/* Text band */}
+      <text x="256" y="430"
+        fontFamily="Georgia, 'Times New Roman', serif"
+        fontSize="38" fontWeight="400" fill={dark}
+        textAnchor="middle" letterSpacing="10">WORK REPORT</text>
     </svg>
   );
 }
@@ -86,7 +99,7 @@ export default function Layout({ children }) {
       {/* Logo */}
       <div className="px-4 py-4 border-b border-gray-100">
         <div className="flex items-center gap-2.5">
-          <WRLogo size={36} />
+          <WRLogo size={38} />
           <div>
             <p className="font-bold text-gray-900 text-sm leading-tight">Work Report</p>
             <p className="text-xs text-gray-400">Portal</p>
@@ -169,7 +182,7 @@ export default function Layout({ children }) {
           </button>
           {/* Mobile logo */}
           <div className="flex items-center gap-2 md:hidden">
-            <WRLogo size={28} />
+            <WRLogo size={30} />
             <span className="text-sm font-bold text-gray-800">Work Report</span>
           </div>
           <div className="flex-1" />

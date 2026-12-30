@@ -1,25 +1,35 @@
-<svg width="512" height="512" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <!-- Background -->
-  <rect width="512" height="512" rx="96" fill="#1e40af"/>
+  <rect width="512" height="512" fill="#e8e6e1"/>
 
-  <!-- W left stroke 1 -->
-  <polygon points="72,100 112,100 160,320 148,320" fill="white"/>
-  <!-- W middle -->
-  <polygon points="112,100 200,100 160,320 148,320 108,320" fill="white"/>
-  <polygon points="156,100 200,100 248,320 236,320" fill="white"/>
-  <!-- W right stroke -->
-  <polygon points="200,100 240,100 288,320 248,320" fill="white"/>
+  <!-- ═══ W (left, compact for icon) ════════════════════════════════════ -->
+  <polygon points="18,70  62,70  118,310  96,310"  fill="#2a2a2a"/>
+  <polygon points="62,70  150,70  138,145  96,145"  fill="#2a2a2a"/>
+  <polygon points="138,145 150,70 182,70 170,145"   fill="#e8e6e1"/>
+  <polygon points="170,145 182,70 248,70 220,310 192,310" fill="#2a2a2a"/>
+  <polygon points="220,310 248,70 282,70 260,310"  fill="#2a2a2a"/>
 
-  <!-- Thin horizontal divider band -->
-  <rect x="60" y="230" width="392" height="52" fill="#1e40af"/>
-  <text x="256" y="267" font-family="Georgia, serif" font-size="38" font-weight="400"
-        fill="white" text-anchor="middle" letter-spacing="10">WORK REPORT</text>
+  <!-- W serifs -->
+  <rect x="10"  y="303" width="50" height="12" rx="2" fill="#2a2a2a"/>
+  <rect x="178" y="303" width="44" height="12" rx="2" fill="#2a2a2a"/>
+  <rect x="246" y="303" width="50" height="12" rx="2" fill="#2a2a2a"/>
 
-  <!-- R stem -->
-  <rect x="296" y="100" width="38" height="220" rx="4" fill="white"/>
+  <!-- ═══ R (right, compact for icon) ═══════════════════════════════════ -->
+  <rect x="296" y="70" width="44" height="258" rx="3" fill="#2a2a2a"/>
   <!-- R bowl -->
-  <path d="M334,100 Q440,100 440,175 Q440,245 334,250 Z" fill="white"/>
-  <path d="M334,115 Q420,120 420,175 Q420,230 334,235 Z" fill="#1e40af"/>
+  <path d="M340,70 Q468,70 468,160 Q468,246 340,252 L340,70 Z" fill="#2a2a2a"/>
+  <path d="M340,92  Q440,96  440,160 Q440,228 340,232 L340,92 Z"  fill="#e8e6e1"/>
   <!-- R leg -->
-  <polygon points="350,240 390,240 445,320 405,320" fill="white"/>
+  <polygon points="340,240 384,240 460,328 414,328" fill="#2a2a2a"/>
+
+  <!-- R serifs -->
+  <rect x="284" y="70"  width="66" height="12" rx="2" fill="#2a2a2a"/>
+  <rect x="284" y="316" width="66" height="12" rx="2" fill="#2a2a2a"/>
+
+  <!-- ═══ Center text ═══════════════════════════════════════════════════ -->
+  <rect x="0" y="346" width="512" height="84" fill="#e8e6e1"/>
+  <text x="256" y="398"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="30" font-weight="400" fill="#2a2a2a"
+    text-anchor="middle" letter-spacing="10">WORK REPORT</text>
 </svg>
