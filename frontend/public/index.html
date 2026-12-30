@@ -4,36 +4,30 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
-    <!-- PWA / Theme -->
-    <meta name="theme-color" content="#1e40af" />
-    <meta name="background-color" content="#f9fafb" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="WorkReport" />
-    <meta name="application-name" content="Work Report Portal" />
-    <meta name="msapplication-TileColor" content="#1e40af" />
-    <meta name="msapplication-TileImage" content="/icon-144x144.svg" />
-
-    <!-- SEO -->
-    <meta name="description" content="Work Report Portal — Track daily attendance and work updates for your team" />
-    <meta name="keywords" content="work report, attendance, daily report, team management" />
-
-    <!-- Manifest -->
-    <link rel="manifest" href="/manifest.json" />
-
-    <!-- Favicon -->
+    <!-- ── Browser tab icon (uses the WR logo SVG) ── -->
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-    <link rel="shortcut icon" href="/logo.svg" />
+    <link rel="shortcut icon"             href="/logo.svg" />
 
-    <!-- Apple touch icons -->
-    <link rel="apple-touch-icon" href="/icon-192x192.svg" />
+    <!-- ── PWA ── -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color"                        content="#1e40af" />
+    <meta name="mobile-web-app-capable"             content="yes" />
+    <meta name="apple-mobile-web-app-capable"       content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title"         content="WorkReport" />
+    <meta name="application-name"                   content="Work Report" />
+    <meta name="msapplication-TileColor"            content="#1e40af" />
+    <meta name="msapplication-TileImage"            content="/icon-144x144.svg" />
+
+    <!-- Apple touch icons (home screen icon on iPhone/iPad) -->
+    <link rel="apple-touch-icon"             href="/icon-192x192.svg" />
     <link rel="apple-touch-icon" sizes="152x152" href="/icon-152x152.svg" />
     <link rel="apple-touch-icon" sizes="144x144" href="/icon-144x144.svg" />
     <link rel="apple-touch-icon" sizes="128x128" href="/icon-128x128.svg" />
 
-    <!-- Apple splash screens (optional — covers common iPhone sizes) -->
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <!-- ── SEO ── -->
+    <meta name="description"
+          content="Work Report Portal — Track daily attendance and work updates" />
 
     <title>Work Report</title>
   </head>
@@ -41,19 +35,18 @@
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
 
-    <!-- Register Service Worker -->
+    <!-- Service Worker registration -->
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('/sw.js')
-            .then(function (reg) {
-              console.log('SW registered:', reg.scope);
-            })
-            .catch(function (err) {
-              console.log('SW registration failed:', err);
-            });
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
         });
       }
+      // Capture install prompt as early as possible
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.__pwaInstallPrompt = e;
+      });
     </script>
   </body>
 </html>
